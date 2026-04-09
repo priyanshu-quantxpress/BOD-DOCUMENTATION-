@@ -1,0 +1,70 @@
+# site_name: BOD / EOD Documentation
+# site_description: Documentation for BOD / EOD processes and scripts.
+
+# theme:
+#   name: material
+
+# nav:
+#   - Introduction: introduction.md
+#   - Project Overview: project-overview.md
+#   - Process Master: process_master.md
+#   - Process JSON: process_json.md
+#   - Adding New File to BOD: adding-new-file.md
+#   - BOD / EOD Scripts: bod-eod-scripts.md
+
+# plugins:
+#   - search
+
+# markdown_extensions:
+#   - admonition
+#   - toc:
+#       permalink: true
+#   - pymdownx.superfences
+
+
+
+
+site_name: BOD / EOD Documentation
+site_description: Documentation for BOD / EOD processes and scripts.
+
+theme:
+  name: material
+
+nav:
+  - Introduction: introduction.md
+  - Project Overview: project-overview.md
+  - Process Master: process_master.md
+  - Process JSON: process_json.md
+  - Adding New File to BOD: adding-new-file.md
+
+  - BOD / EOD Scripts:
+     
+
+      - BOD:
+          - Overview: bod-eod/bod/index.md
+          - NSE Most Active: bod-eod/bod/nse-most-active.md
+          
+         
+          - Download Banned instruements : bod-eod/bod/download_banned_instruments.md
+          - Download Contract Master: bod-eod/bod/download_contract_master.md
+          - Download FTP: bod-eod/bod/ftp_downloader.md
+          - NSE Span Downloader: bod-eod/bod/nse_span_downloader.md
+          - Store Updater Info: bod-eod/bod/store_updater_info.md
+          - Upload Cash Margin: bod-eod/bod/upload_cash_margin.md
+          - Upload Holdings: bod-eod/bod/upload_Holding_positions.md
+          - Initialization: bod-eod/bod/initialization.md
+
+
+      - EOD:
+          - Bhavcopy: bod-eod/eod/bhavcopy.md
+          - DB Backup: bod-eod/eod/db_backup.md
+          - Redis Backup: bod-eod/eod/redis_backup.md 
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.superfences
