@@ -1,0 +1,2647 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for BOD / EOD processes and scripts.">
+      
+      
+      
+      
+        <link rel="prev" href="../process_master/">
+      
+      
+        <link rel="next" href="../adding-new-file/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.2">
+    
+    
+      
+        <title>Process JSON - BOD / EOD Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#processjson-process-registration-file" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="BOD / EOD Documentation" class="md-header__button md-logo" aria-label="BOD / EOD Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BOD / EOD Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Process JSON
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="BOD / EOD Documentation" class="md-nav__button md-logo" aria-label="BOD / EOD Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BOD / EOD Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../project-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../process_master/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process Master
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process JSON
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#processjson-process-registration-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        process.json (Process Registration File)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-file-is-critical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Why This File Is Critical
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Why This File Is Critical">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#high-level-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 High-Level Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-global-configuration-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Global Configuration Section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#base_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 base_path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-it-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why It Exists
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How It Works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operational-benefit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Benefit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#email-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 Email Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Note
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#redis-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 Redis Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fields_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#used-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Used By
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-scheduling-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣ Scheduling Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bod_schedule_time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 bod_schedule_time
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔹 bod_schedule_time">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eod_schedule_time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 eod_schedule_time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-bod-processes-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ BOD Processes Section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structure-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structure Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-fields-each-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 Common Fields (Each Process)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        no
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#important" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Important
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#title" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        title
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schedule_time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        schedule_time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        application_path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        running_type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_active" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_active
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parameter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bod-execution-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 BOD Execution Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functional-categories-inside-bod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 Functional Categories Inside BOD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-file-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣ File Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-redis-configuration-initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ Redis Configuration Initialization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-live-snapshot-feed-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ Live Snapshot Feed Preparation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-eod-processes-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ EOD Processes Section
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typical-eod-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typical EOD Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-order-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Order Matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-design-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Design Pattern
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Design Pattern">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#safety-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Safety Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cleanup-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cleanup Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#final-data-ingestion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Data Ingestion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-process-monitor-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣ Process Monitor Section
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Purpose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#monitoring-includes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring Includes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitoring-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring Behavior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-insight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Insight
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Insight">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6-runtime-flow-using-this-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6️⃣ Runtime Flow Using This File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#startup-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Startup Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#during-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        During Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adding-new-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding New File to BOD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BOD / EOD Scripts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BOD / EOD Scripts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BOD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BOD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/bod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/bod/nse-most-active/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSE Most Active
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/bod/download_banned_instruments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download Banned instruements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/bod/download_contract_master/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download Contract Master
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/bod/ftp_downloader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download FTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/bod/nse_span_downloader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSE Span Downloader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/bod/store_updater_info.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store Updater Info
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/bod/upload_cash_margin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upload Cash Margin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/bod/upload_Holding_positions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upload Holdings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/bod/initialization.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Initialization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EOD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EOD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/eod/bhavcopy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bhavcopy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/eod/db_backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DB Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bod-eod/eod/redis_backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redis Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#processjson-process-registration-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        process.json (Process Registration File)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-file-is-critical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Why This File Is Critical
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Why This File Is Critical">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#high-level-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 High-Level Structure
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-global-configuration-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Global Configuration Section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#base_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 base_path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-it-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why It Exists
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-it-works" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How It Works
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operational-benefit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Benefit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#email-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 Email Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Security Note
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#redis-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 Redis Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fields_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#used-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Used By
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-scheduling-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣ Scheduling Configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bod_schedule_time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 bod_schedule_time
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔹 bod_schedule_time">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Behavior
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eod_schedule_time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 eod_schedule_time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-bod-processes-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ BOD Processes Section
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#structure-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Structure Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-fields-each-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 Common Fields (Each Process)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#no" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        no
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#important" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Important
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#title" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        title
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schedule_time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        schedule_time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#application_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        application_path
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        running_type
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#is_active" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        is_active
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parameter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bod-execution-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 BOD Execution Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functional-categories-inside-bod" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧩 Functional Categories Inside BOD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-data-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Data Acquisition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-file-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣ File Management
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-redis-configuration-initialization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ Redis Configuration Initialization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-live-snapshot-feed-preparation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ Live Snapshot Feed Preparation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-eod-processes-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ EOD Processes Section
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typical-eod-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typical EOD Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-order-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Order Matters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-design-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Design Pattern
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Design Pattern">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#safety-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Safety Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cleanup-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cleanup Layer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#final-data-ingestion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final Data Ingestion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-process-monitor-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣ Process Monitor Section
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Purpose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#monitoring-includes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring Includes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common Fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#monitoring-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monitoring Behavior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-insight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design Insight
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design Insight">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6-runtime-flow-using-this-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6️⃣ Runtime Flow Using This File
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#startup-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Startup Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#during-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        During Execution
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>Process JSON</h1>
+
+<h2 id="processjson-process-registration-file"><code>process.json</code> (Process Registration File)<a class="headerlink" href="#processjson-process-registration-file" title="Permanent link">&para;</a></h2>
+<p><code>process.json</code> is the <strong>most important configuration file</strong> for BOD.</p>
+<p><strong>What it defines:</strong>
+- Which scripts are part of BOD
+- Execution order
+- Script locations
+- Required parameters</p>
+<p>If a script is <strong>not present in <code>process.json</code></strong>, it will:
+- Never run
+- Never appear in the UI
+- Never be part of BOD</p>
+<p>The Process Master does <strong>not contain hardcoded workflows</strong>.</p>
+<p>Instead, it dynamically reads this file at startup and builds the execution plan.</p>
+<hr />
+<h2 id="why-this-file-is-critical">🎯 Why This File Is Critical<a class="headerlink" href="#why-this-file-is-critical" title="Permanent link">&para;</a></h2>
+<p>If a process is <strong>not defined here</strong>, then:</p>
+<ul>
+<li>❌ It will never execute</li>
+<li>❌ It will not appear in monitoring/UI</li>
+<li>❌ It will not participate in BOD/EOD flow</li>
+</ul>
+<h3 id="high-level-structure">🧱 High-Level Structure<a class="headerlink" href="#high-level-structure" title="Permanent link">&para;</a></h3>
+<p>The file contains five major sections:</p>
+<div class="highlight"><pre><span></span><code>process.json
+│
+├──GlobalConfiguration
+│   ├── base_path
+│   ├── email settings
+│   ├── redis settings
+│
+├── BOD Scheduling + Processes
+│
+├── EOD Scheduling + Processes
+│
+└── Process Monitoring Definitions
+</code></pre></div>
+<hr />
+<h3 id="1-global-configuration-section">1️⃣ Global Configuration Section<a class="headerlink" href="#1-global-configuration-section" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="base_path">🔹 <code>base_path</code><a class="headerlink" href="#base_path" title="Permanent link">&para;</a></h3>
+<h3 id="purpose">Purpose<a class="headerlink" href="#purpose" title="Permanent link">&para;</a></h3>
+<p>Defines the default directory where most executable scripts are located.</p>
+<h3 id="why-it-exists">Why It Exists<a class="headerlink" href="#why-it-exists" title="Permanent link">&para;</a></h3>
+<p>Avoids repeating long absolute paths across multiple processes.</p>
+<h3 id="how-it-works">How It Works<a class="headerlink" href="#how-it-works" title="Permanent link">&para;</a></h3>
+<p>Inside process definitions:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&quot;application_path&quot;</span><span class="p">:</span><span class="s2">&quot;${base_path}\\script.py&quot;</span>
+</code></pre></div>
+<p>Process Master replaces:</p>
+<div class="highlight"><pre><span></span><code>${base_path}
+</code></pre></div>
+<p>with the configured base path at runtime.</p>
+<h3 id="operational-benefit">Operational Benefit<a class="headerlink" href="#operational-benefit" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Centralized path control</li>
+<li>Easier deployment changes</li>
+<li>Cleaner configuration</li>
+</ul>
+<hr />
+<h3 id="email-configuration">🔹 Email Configuration<a class="headerlink" href="#email-configuration" title="Permanent link">&para;</a></h3>
+<h3 id="fields">Fields<a class="headerlink" href="#fields" title="Permanent link">&para;</a></h3>
+<ul>
+<li>SMTP host</li>
+<li>SMTP port</li>
+<li>sender identity</li>
+<li>recipient list</li>
+</ul>
+<h3 id="purpose_1">Purpose<a class="headerlink" href="#purpose_1" title="Permanent link">&para;</a></h3>
+<p>Used for:</p>
+<ul>
+<li>Process failure alerts</li>
+<li>Monitoring alerts</li>
+<li>Critical system warnings (disk space, downtime)</li>
+</ul>
+<h3 id="security-note">Security Note<a class="headerlink" href="#security-note" title="Permanent link">&para;</a></h3>
+<p>Credentials should ideally be:</p>
+<ul>
+<li>Environment variables</li>
+<li>Secret manager</li>
+<li>Encrypted config</li>
+</ul>
+<p>instead of plain JSON.</p>
+<hr />
+<h3 id="redis-configuration">🔹 Redis Configuration<a class="headerlink" href="#redis-configuration" title="Permanent link">&para;</a></h3>
+<h3 id="fields_1">Fields<a class="headerlink" href="#fields_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Redis host</li>
+<li>Redis port</li>
+<li>Redis DB index</li>
+</ul>
+<h3 id="purpose_2">Purpose<a class="headerlink" href="#purpose_2" title="Permanent link">&para;</a></h3>
+<p>Redis is used as:</p>
+<ul>
+<li>Runtime status store</li>
+<li>UI state source</li>
+<li>Monitoring data sink</li>
+<li>Pub/Sub messaging bus</li>
+</ul>
+<h3 id="used-by">Used By<a class="headerlink" href="#used-by" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Process execution updates</li>
+<li>Process monitoring</li>
+<li>Manual process trigger commands</li>
+</ul>
+<hr />
+<h3 id="2-scheduling-configuration">2️⃣ Scheduling Configuration<a class="headerlink" href="#2-scheduling-configuration" title="Permanent link">&para;</a></h3>
+<hr />
+<h2 id="bod_schedule_time">🔹 <code>bod_schedule_time</code><a class="headerlink" href="#bod_schedule_time" title="Permanent link">&para;</a></h2>
+<p>Defines the <strong>daily trigger time</strong> for the BOD pipeline.</p>
+<p>Format:</p>
+<div class="highlight"><pre><span></span><code>HHMMSS
+</code></pre></div>
+<p>Example meaning:</p>
+<div class="highlight"><pre><span></span><code>080000 → 08:00:00
+</code></pre></div>
+<h3 id="behavior">Behavior<a class="headerlink" href="#behavior" title="Permanent link">&para;</a></h3>
+<p>At this time:</p>
+<div class="highlight"><pre><span></span><code>run_global_scheduled_processes(bod_processes)
+</code></pre></div>
+<p>is triggered.</p>
+<hr />
+<h3 id="eod_schedule_time">🔹 <code>eod_schedule_time</code><a class="headerlink" href="#eod_schedule_time" title="Permanent link">&para;</a></h3>
+<p>Defines the daily EOD workflow trigger time.</p>
+<p>Runs the EOD process list sequentially.</p>
+<hr />
+<h3 id="3-bod-processes-section">3️⃣ BOD Processes Section<a class="headerlink" href="#3-bod-processes-section" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="structure-overview">Structure Overview<a class="headerlink" href="#structure-overview" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="nt">&quot;bod_processes&quot;</span><span class="p">:[{</span><span class="w"> </span><span class="err">process</span><span class="w"> </span><span class="err">de</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">n</span><span class="p">},{</span><span class="w"> </span><span class="err">process</span><span class="w"> </span><span class="err">de</span><span class="kc">f</span><span class="err">i</span><span class="kc">n</span><span class="err">i</span><span class="kc">t</span><span class="err">io</span><span class="kc">n</span><span class="p">}]</span>
+</code></pre></div>
+<p>Each entry defines one executable unit.</p>
+<hr />
+<h3 id="common-fields-each-process">🔹 Common Fields (Each Process)<a class="headerlink" href="#common-fields-each-process" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="no"><code>no</code><a class="headerlink" href="#no" title="Permanent link">&para;</a></h3>
+<p>Defines execution order.</p>
+<h3 id="important">Important<a class="headerlink" href="#important" title="Permanent link">&para;</a></h3>
+<p>Processes are sorted numerically before execution.</p>
+<div class="highlight"><pre><span></span><code>1 → runsfirst2 → runssecond
+</code></pre></div>
+<hr />
+<h3 id="title"><code>title</code><a class="headerlink" href="#title" title="Permanent link">&para;</a></h3>
+<p>Human-readable name.</p>
+<p>Used in:</p>
+<ul>
+<li>Logs</li>
+<li>Email alerts</li>
+<li>UI display</li>
+<li>Redis entries</li>
+</ul>
+<hr />
+<h3 id="type"><code>type</code><a class="headerlink" href="#type" title="Permanent link">&para;</a></h3>
+<p>Indicates pipeline type.</p>
+<p>Values:</p>
+<ul>
+<li><code>"bod"</code></li>
+<li><code>"eod"</code></li>
+</ul>
+<p>Used for grouping and scheduling.</p>
+<hr />
+<h3 id="schedule_time"><code>schedule_time</code><a class="headerlink" href="#schedule_time" title="Permanent link">&para;</a></h3>
+<p>Legacy field — currently informational.</p>
+<p>Execution order is controlled by:</p>
+<div class="highlight"><pre><span></span><code>no +global schedule
+</code></pre></div>
+<hr />
+<h3 id="application_path"><code>application_path</code><a class="headerlink" href="#application_path" title="Permanent link">&para;</a></h3>
+<p>Defines the executable script.</p>
+<p>Supports:</p>
+<div class="highlight"><pre><span></span><code>${base_path}
+</code></pre></div>
+<p>replacement.</p>
+<hr />
+<h3 id="running_type"><code>running_type</code><a class="headerlink" href="#running_type" title="Permanent link">&para;</a></h3>
+<p>Currently:</p>
+<div class="highlight"><pre><span></span><code>sequential
+</code></pre></div>
+<p>Indicates execution dependency chain.</p>
+<hr />
+<h3 id="is_active"><code>is_active</code><a class="headerlink" href="#is_active" title="Permanent link">&para;</a></h3>
+<p>Controls activation without deleting config.</p>
+<div class="highlight"><pre><span></span><code>true  → process runsfalse → ignored
+</code></pre></div>
+<hr />
+<h3 id="parameter"><code>parameter</code><a class="headerlink" href="#parameter" title="Permanent link">&para;</a></h3>
+<p>Command-line arguments passed to script.</p>
+<p>Example transformation:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;host&quot;</span><span class="p">:</span><span class="s2">&quot;localhost&quot;</span><span class="p">,</span><span class="nt">&quot;port&quot;</span><span class="p">:</span><span class="mi">6379</span><span class="p">}</span>
+</code></pre></div>
+<p>becomes:</p>
+<div class="highlight"><pre><span></span><code>python<span class="w"> </span>script.py<span class="w"> </span>--host<span class="w"> </span>localhost<span class="w"> </span>--port<span class="w"> </span><span class="m">6379</span>
+</code></pre></div>
+<hr />
+<h3 id="bod-execution-model">🧠 BOD Execution Model<a class="headerlink" href="#bod-execution-model" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>BODSchedulerTrigger
+        ↓Sortprocessesbyno
+        ↓Runprocess1
+        ↓Runprocess2
+        ↓...
+</code></pre></div>
+<p>If ANY process fails:</p>
+<div class="highlight"><pre><span></span><code>Execution stops immediately
+</code></pre></div>
+<hr />
+<h3 id="functional-categories-inside-bod">🧩 Functional Categories Inside BOD<a class="headerlink" href="#functional-categories-inside-bod" title="Permanent link">&para;</a></h3>
+<p>From the current configuration, BOD contains:</p>
+<h3 id="1-data-acquisition">1️⃣ Data Acquisition<a class="headerlink" href="#1-data-acquisition" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Market files</li>
+<li>Contract masters</li>
+<li>Exchange files</li>
+</ul>
+<hr />
+<h3 id="2-file-management">2️⃣ File Management<a class="headerlink" href="#2-file-management" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Copying input files</li>
+</ul>
+<hr />
+<h3 id="3-redis-configuration-initialization">3️⃣ Redis Configuration Initialization<a class="headerlink" href="#3-redis-configuration-initialization" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Adapter info loading</li>
+<li>Instrument registration</li>
+</ul>
+<hr />
+<h3 id="4-live-snapshot-feed-preparation">4️⃣ Live Snapshot Feed Preparation<a class="headerlink" href="#4-live-snapshot-feed-preparation" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Real-time market lists</li>
+</ul>
+<hr />
+<h3 id="4-eod-processes-section">4️⃣ EOD Processes Section<a class="headerlink" href="#4-eod-processes-section" title="Permanent link">&para;</a></h3>
+<hr />
+<h2 id="purpose_3">Purpose<a class="headerlink" href="#purpose_3" title="Permanent link">&para;</a></h2>
+<p>EOD workflow focuses on:</p>
+<ul>
+<li>Data safety</li>
+<li>Cleanup</li>
+<li>Archival</li>
+<li>End-of-day ingestion</li>
+</ul>
+<hr />
+<h2 id="typical-eod-lifecycle">Typical EOD Lifecycle<a class="headerlink" href="#typical-eod-lifecycle" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>Database backup
+↓Database cleanup
+↓
+Redis backup/cleanup
+↓
+Daily market data ingestion
+</code></pre></div>
+<hr />
+<h2 id="why-order-matters">Why Order Matters<a class="headerlink" href="#why-order-matters" title="Permanent link">&para;</a></h2>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><code>Backup MUST happen before cleanup
+</code></pre></div>
+<p>This ordering protects data integrity.</p>
+<hr />
+<h2 id="key-design-pattern">Key Design Pattern<a class="headerlink" href="#key-design-pattern" title="Permanent link">&para;</a></h2>
+<p>EOD scripts mostly fall into:</p>
+<h3 id="safety-layer">Safety Layer<a class="headerlink" href="#safety-layer" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Database backups</li>
+<li>Cache backups</li>
+</ul>
+<h3 id="cleanup-layer">Cleanup Layer<a class="headerlink" href="#cleanup-layer" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Old logs</li>
+<li>stale data</li>
+</ul>
+<h3 id="final-data-ingestion">Final Data Ingestion<a class="headerlink" href="#final-data-ingestion" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Daily exchange files</li>
+</ul>
+<hr />
+<h3 id="5-process-monitor-section">5️⃣ Process Monitor Section<a class="headerlink" href="#5-process-monitor-section" title="Permanent link">&para;</a></h3>
+<hr />
+<h2 id="purpose_4">Purpose<a class="headerlink" href="#purpose_4" title="Permanent link">&para;</a></h2>
+<p>Defines processes that must be continuously monitored.</p>
+<h3 id="monitoring-includes">Monitoring Includes<a class="headerlink" href="#monitoring-includes" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Process running status</li>
+<li>CPU usage</li>
+<li>Memory usage</li>
+<li>Disk IO</li>
+<li>Docker container health</li>
+</ul>
+<hr />
+<h2 id="common-fields">Common Fields<a class="headerlink" href="#common-fields" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>title</td>
+<td>UI and alert name</td>
+</tr>
+<tr>
+<td>process</td>
+<td>executable or container name</td>
+</tr>
+<tr>
+<td>type</td>
+<td>docker / exe</td>
+</tr>
+<tr>
+<td>start_flag</td>
+<td>auto-start permission</td>
+</tr>
+<tr>
+<td>stop_flag</td>
+<td>auto-stop permission</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="monitoring-behavior">Monitoring Behavior<a class="headerlink" href="#monitoring-behavior" title="Permanent link">&para;</a></h2>
+<p>Every 5 seconds:</p>
+<div class="highlight"><pre><span></span><code>process_master → psutil/docker stats
+          ↓
+publish metrics → Redis
+</code></pre></div>
+<p>If process not running:</p>
+<ul>
+<li>Alert email sent once</li>
+<li>Alert flag set until recovery</li>
+</ul>
+<hr />
+<h2 id="design-insight">Design Insight<a class="headerlink" href="#design-insight" title="Permanent link">&para;</a></h2>
+<p>This section turns Process Master into:</p>
+<div class="highlight"><pre><span></span><code>Process Supervisor + Monitoring Agent
+</code></pre></div>
+<p>not just a scheduler.</p>
+<hr />
+<h3 id="6-runtime-flow-using-this-file">6️⃣ Runtime Flow Using This File<a class="headerlink" href="#6-runtime-flow-using-this-file" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="startup-flow">Startup Flow<a class="headerlink" href="#startup-flow" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Load process.json
+↓Validateconfiguration
+↓Connect Redis
+↓
+Register process metadata
+↓
+Schedule BOD/EOD
+↓Start monitoring
+</code></pre></div>
+<hr />
+<h3 id="during-execution">During Execution<a class="headerlink" href="#during-execution" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Readparameters
+↓BuildCLIcommand
+↓Runsubprocess
+↓UpdateRedisstatus
+↓UIreflectsstate
+</code></pre></div>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

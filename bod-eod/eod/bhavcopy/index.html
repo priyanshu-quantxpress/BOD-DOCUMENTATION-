@@ -1,0 +1,5313 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for BOD / EOD processes and scripts.">
+      
+      
+      
+      
+        <link rel="prev" href="../../bod/upload_Holding_positions/">
+      
+      
+        <link rel="next" href="../db_backup/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.2">
+    
+    
+      
+        <title>Bhavcopy - BOD / EOD Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#download_and_process_bhavcopypy" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="BOD / EOD Documentation" class="md-header__button md-logo" aria-label="BOD / EOD Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BOD / EOD Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bhavcopy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="BOD / EOD Documentation" class="md-nav__button md-logo" aria-label="BOD / EOD Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BOD / EOD Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../project-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../process_master/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process Master
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../process_json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adding-new-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding New File to BOD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BOD / EOD Scripts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BOD / EOD Scripts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BOD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BOD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/nse-most-active/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSE Most Active
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/download_banned_instruments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download Banned instruements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/download_contract_master/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download Contract Master
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/ftp_downloader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download FTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/nse_span_downloader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSE Span Downloader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/store_updater_info.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store Updater Info
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/upload_cash_margin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upload Cash Margin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/upload_Holding_positions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upload Holdings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/initialization.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Initialization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EOD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EOD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bhavcopy
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bhavcopy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-script-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Script Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1️⃣ Script Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#global-constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GLOBAL CONSTANTS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#process_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PROCESS_PATH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#download_folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOWNLOAD_FOLDER
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Constants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#download_bhavcopy_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        download_bhavcopy_file()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 Signature
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Purpose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Purpose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-internal-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step Internal Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-ensure-directory-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Ensure directory exists
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-extract-filename-from-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣ Extract filename from URL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-create-http-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ Create HTTP session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-critical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why critical
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-stream-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ Stream download
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-zip-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣ ZIP handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#side-effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side Effects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#failure-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure Scenarios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Failure Scenarios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create_database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create_database()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-important" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Important
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#side-effects_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side Effects
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Side Effects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create_tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create_tables()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#base-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base Columns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tables-created" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables Created
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#important-design-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Important Design Choice
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Important Design Choice">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detect_files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        detect_files()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logic_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-needed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Needed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why Needed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#process_filefp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        process_file(fp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Strategy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Error Strategy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#normalize_dfdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        normalize_df(df)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#most-important-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐ MOST IMPORTANT FUNCTION
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-column-renaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Column Renaming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-column-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Column Filtering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-type-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Type Conversion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-timestamp-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Timestamp Conversion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-instrument-name-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Instrument Name Reconstruction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5 — Instrument Name Reconstruction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logic_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-sto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options (STO)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#futures-stf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Futures (STF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#equity-stk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equity (STK)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-critical_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Critical
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-parallel-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6 — Parallel Processing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get_table_nametp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_table_name(tp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapping
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mapping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#insert_df_by_typedf-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        insert_df_by_type(df, engine)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step-by-step">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-iterate-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Iterate rows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-determine-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣ Determine table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-load-metadata-dynamically" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ Load metadata dynamically
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-build-insert-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ Build insert statement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-upsert-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣ UPSERT Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why This Matters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why This Matters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fetch_and_store_index_ohlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fetch_and_store_index_ohlc()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steps_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retry-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retry Strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parse_args" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_args()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#master-orchestration-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master Orchestration Flow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-important_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Important
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#download_and_process_bhavcopypy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        — download_and_process_bhavcopy.py
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="— download_and_process_bhavcopy.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-script-overview_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Script Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#global-constants_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GLOBAL CONSTANTS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#process_path_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PROCESS_PATH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-needed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#download_folder_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOWNLOAD_FOLDER
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#role_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-constants_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Constants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#download_bhavcopy_file_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        download_bhavcopy_file()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-internal-flow_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step Internal Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-ensure-directory-exists_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Ensure directory exists
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-extract-filename-from-url_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣ Extract filename from URL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-create-http-session_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ Create HTTP session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-critical_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why critical
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-stream-download_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ Stream download
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-zip-handling_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣ ZIP handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#side-effects_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side Effects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failure-scenarios_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create_database_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create_database()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Purpose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logic_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-important_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Important
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#side-effects_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side Effects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create_tables_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create_tables()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#base-columns_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base Columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tables-created_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables Created
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#important-design-choice_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Important Design Choice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detect_files_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        detect_files()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logic_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-needed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#process_filefp_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        process_file(fp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#steps_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-strategy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-6-normalize_dfdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FUNCTION 6 — normalize_df(df)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#most-important-function_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MOST IMPORTANT FUNCTION
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-1-column-renaming_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Column Renaming
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-column-filtering_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Column Filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-type-conversion_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Type Conversion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-timestamp-conversion_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Timestamp Conversion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-instrument-name-reconstruction_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Instrument Name Reconstruction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logic_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-sto_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options (STO)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#futures-stf_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Futures (STF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#equity-stk_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equity (STK)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-critical_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Critical
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-parallel-processing_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6 — Parallel Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_table_nametp_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_table_name(tp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapping_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#insert_df_by_typedf-engine_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        insert_df_by_type(df, engine)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-iterate-rows_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Iterate rows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-determine-table_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣ Determine table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-load-metadata-dynamically_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ Load metadata dynamically
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-build-insert-statement_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ Build insert statement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-upsert-logic_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣ UPSERT Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-this-matters_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why This Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fetch_and_store_index_ohlc_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fetch_and_store_index_ohlc()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Purpose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#steps_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retry-strategy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retry Strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parse_args_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_args()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#main_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#master-orchestration-flow_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master Orchestration Flow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-important_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Important
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../db_backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DB Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../redis_backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redis Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-script-overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Script Overview
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1️⃣ Script Overview">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#global-constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GLOBAL CONSTANTS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#process_path" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PROCESS_PATH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#download_folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOWNLOAD_FOLDER
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Constants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#download_bhavcopy_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        download_bhavcopy_file()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 Signature
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Purpose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 Purpose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-internal-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step Internal Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-ensure-directory-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Ensure directory exists
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-extract-filename-from-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣ Extract filename from URL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-create-http-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ Create HTTP session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-critical" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why critical
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-stream-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ Stream download
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-zip-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣ ZIP handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#side-effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side Effects
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#failure-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure Scenarios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Failure Scenarios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create_database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create_database()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-important" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Important
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#side-effects_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side Effects
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Side Effects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create_tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create_tables()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#base-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base Columns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tables-created" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables Created
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#important-design-choice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Important Design Choice
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Important Design Choice">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detect_files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        detect_files()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logic_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-needed_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Needed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why Needed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#process_filefp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        process_file(fp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#error-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Strategy
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Error Strategy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#normalize_dfdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        normalize_df(df)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#most-important-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐ MOST IMPORTANT FUNCTION
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-column-renaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Column Renaming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-column-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Column Filtering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-type-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Type Conversion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-timestamp-conversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Timestamp Conversion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-instrument-name-reconstruction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Instrument Name Reconstruction
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 5 — Instrument Name Reconstruction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logic_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-sto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options (STO)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#futures-stf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Futures (STF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#equity-stk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equity (STK)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-critical_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Critical
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-parallel-processing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6 — Parallel Processing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#get_table_nametp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_table_name(tp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapping
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mapping">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#insert_df_by_typedf-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        insert_df_by_type(df, engine)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-by-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step-by-step">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-iterate-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Iterate rows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-determine-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣ Determine table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-load-metadata-dynamically" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ Load metadata dynamically
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-build-insert-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ Build insert statement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-upsert-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣ UPSERT Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-this-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why This Matters
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why This Matters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fetch_and_store_index_ohlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fetch_and_store_index_ohlc()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#steps_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retry-strategy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retry Strategy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Output">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parse_args" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_args()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#main" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#master-orchestration-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master Orchestration Flow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-important_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Important
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#download_and_process_bhavcopypy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        — download_and_process_bhavcopy.py
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="— download_and_process_bhavcopy.py">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-script-overview_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Script Overview
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#global-constants_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GLOBAL CONSTANTS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#process_path_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PROCESS_PATH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-needed_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#download_folder_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DOWNLOAD_FOLDER
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#role_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-constants_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Constants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#download_bhavcopy_file_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        download_bhavcopy_file()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#signature_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-internal-flow_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step Internal Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-ensure-directory-exists_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Ensure directory exists
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-extract-filename-from-url_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣ Extract filename from URL
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-create-http-session_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ Create HTTP session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-critical_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why critical
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-stream-download_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ Stream download
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-zip-handling_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣ ZIP handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#side-effects_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side Effects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failure-scenarios_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure Scenarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create_database_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create_database()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Purpose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#logic_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-important_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Important
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#side-effects_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Side Effects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#create_tables_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        create_tables()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#base-columns_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base Columns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tables-created_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tables Created
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#important-design-choice_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Important Design Choice
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#detect_files_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        detect_files()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logic_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-needed_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Needed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#process_filefp_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        process_file(fp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#steps_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-strategy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Error Strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-6-normalize_dfdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FUNCTION 6 — normalize_df(df)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#most-important-function_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MOST IMPORTANT FUNCTION
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-1-column-renaming_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Column Renaming
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-column-filtering_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Column Filtering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-type-conversion_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Type Conversion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-timestamp-conversion_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Timestamp Conversion
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-instrument-name-reconstruction_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Instrument Name Reconstruction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logic_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options-sto_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Options (STO)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#futures-stf_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Futures (STF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#equity-stk_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Equity (STK)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-critical_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Critical
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-parallel-processing_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6 — Parallel Processing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#get_table_nametp_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        get_table_name(tp)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapping_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#insert_df_by_typedf-engine_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        insert_df_by_type(df, engine)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-iterate-rows_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1️⃣ Iterate rows
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-determine-table_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2️⃣ Determine table
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-load-metadata-dynamically_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ Load metadata dynamically
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-build-insert-statement_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ Build insert statement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-upsert-logic_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣ UPSERT Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-this-matters_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why This Matters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fetch_and_store_index_ohlc_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fetch_and_store_index_ohlc()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#purpose_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Purpose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#steps_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#retry-strategy_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retry Strategy
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#output_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parse_args_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        parse_args()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#main_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        main()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#master-orchestration-flow_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master Orchestration Flow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-important_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Important
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="download_and_process_bhavcopypy">📄 <code>download_and_process_bhavcopy.py</code><a class="headerlink" href="#download_and_process_bhavcopypy" title="Permanent link">&para;</a></h1>
+<hr />
+<h2 id="1-script-overview">1️⃣ Script Overview<a class="headerlink" href="#1-script-overview" title="Permanent link">&para;</a></h2>
+<p>This script is a <strong>market data ETL pipeline</strong>.</p>
+<p>Its responsibilities:</p>
+<div class="highlight"><pre><span></span><code>DOWNLOAD → EXTRACT →NORMALIZE → ROUTE → UPSERT → STORE
+</code></pre></div>
+<p>It processes:</p>
+<ul>
+<li>Cash Market (CM) Bhavcopy</li>
+<li>Futures &amp; Options (FO) Bhavcopy</li>
+<li>Index OHLC data</li>
+</ul>
+<p>and loads them into structured historical tables.</p>
+<hr />
+<h3 id="global-constants">GLOBAL CONSTANTS<a class="headerlink" href="#global-constants" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="process_path"><code>PROCESS_PATH</code><a class="headerlink" href="#process_path" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">PROCESS_PATH</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span><span class="s1">&#39;..&#39;</span><span class="p">))</span>
+</code></pre></div>
+<h3 id="purpose">Purpose<a class="headerlink" href="#purpose" title="Permanent link">&para;</a></h3>
+<p>Defines root project folder.</p>
+<h3 id="why-needed">Why needed<a class="headerlink" href="#why-needed" title="Permanent link">&para;</a></h3>
+<p>Allows relative imports and predictable paths.</p>
+<hr />
+<h3 id="download_folder"><code>DOWNLOAD_FOLDER</code><a class="headerlink" href="#download_folder" title="Permanent link">&para;</a></h3>
+<p>Defines where downloaded files are stored.</p>
+<h3 id="role">Role<a class="headerlink" href="#role" title="Permanent link">&para;</a></h3>
+<p>Acts as staging area before processing.</p>
+<hr />
+<h3 id="database-constants">Database Constants<a class="headerlink" href="#database-constants" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">DATABASE_NAME</span>
+<span class="n">DATABASE_URL</span>
+<span class="n">FULL_DB_URL</span>
+</code></pre></div>
+<h3 id="purpose_1">Purpose<a class="headerlink" href="#purpose_1" title="Permanent link">&para;</a></h3>
+<p>Centralizes DB connection configuration.</p>
+<hr />
+<h3 id="download_bhavcopy_file"><code>download_bhavcopy_file()</code><a class="headerlink" href="#download_bhavcopy_file" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="signature">📌 Signature<a class="headerlink" href="#signature" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">download_bhavcopy_file</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">destination_folder</span><span class="o">=</span><span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="n">unzip_if_zip</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="purpose_2">🎯 Purpose<a class="headerlink" href="#purpose_2" title="Permanent link">&para;</a></h2>
+<p>Downloads Bhavcopy files from exchange servers.</p>
+<hr />
+<h3 id="step-by-step-internal-flow">Step-by-step Internal Flow<a class="headerlink" href="#step-by-step-internal-flow" title="Permanent link">&para;</a></h3>
+<h3 id="1-ensure-directory-exists">1️⃣ Ensure directory exists<a class="headerlink" href="#1-ensure-directory-exists" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">destination_folder</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>Prevents failure when download path missing.</p>
+<hr />
+<h3 id="2-extract-filename-from-url">2️⃣ Extract filename from URL<a class="headerlink" href="#2-extract-filename-from-url" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">file_name</span> <span class="o">=</span> <span class="n">url</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</code></pre></div>
+<p>Used for local storage.</p>
+<hr />
+<h3 id="3-create-http-session">3️⃣ Create HTTP session<a class="headerlink" href="#3-create-http-session" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;User-Agent&quot;</span><span class="p">:</span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="s2">&quot;Referer&quot;</span><span class="p">:</span><span class="s2">&quot;https://www.nseindia.com/&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="why-critical">Why critical<a class="headerlink" href="#why-critical" title="Permanent link">&para;</a></h3>
+<p>NSE blocks requests without browser-like headers.</p>
+<hr />
+<h3 id="4-stream-download">4️⃣ Stream download<a class="headerlink" href="#4-stream-download" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">r</span><span class="o">.</span><span class="n">iter_content</span><span class="p">(</span><span class="mi">8192</span><span class="p">)</span>
+</code></pre></div>
+<p>Benefits:</p>
+<ul>
+<li>Low memory usage</li>
+<li>Handles large files safely</li>
+</ul>
+<hr />
+<h3 id="5-zip-handling">5️⃣ ZIP handling<a class="headerlink" href="#5-zip-handling" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">zipfile</span><span class="o">.</span><span class="n">is_zipfile</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
+</code></pre></div>
+<p>If ZIP:</p>
+<div class="highlight"><pre><span></span><code>extract → remove archive
+</code></pre></div>
+<hr />
+<h2 id="output">Output<a class="headerlink" href="#output" title="Permanent link">&para;</a></h2>
+<p>Returns:</p>
+<div class="highlight"><pre><span></span><code>extractedfile path
+</code></pre></div>
+<p>or</p>
+<div class="highlight"><pre><span></span><code>None if failed
+</code></pre></div>
+<hr />
+<h2 id="side-effects">Side Effects<a class="headerlink" href="#side-effects" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Writes files to disk</li>
+<li>Deletes ZIP after extraction</li>
+</ul>
+<hr />
+<h2 id="failure-scenarios">Failure Scenarios<a class="headerlink" href="#failure-scenarios" title="Permanent link">&para;</a></h2>
+<ul>
+<li>HTTP 403 (anti-bot)</li>
+<li>network timeout</li>
+<li>corrupt zip</li>
+</ul>
+<hr />
+<h3 id="create_database"><code>create_database()</code><a class="headerlink" href="#create_database" title="Permanent link">&para;</a></h3>
+<hr />
+<h2 id="purpose_3">Purpose<a class="headerlink" href="#purpose_3" title="Permanent link">&para;</a></h2>
+<p>Guarantees target DB exists.</p>
+<hr />
+<h2 id="logic">Logic<a class="headerlink" href="#logic" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">CREATE</span> <span class="n">DATABASE</span> <span class="n">IF</span> <span class="n">NOT</span> <span class="n">EXISTS</span>
+</code></pre></div>
+<hr />
+<h2 id="why-important">Why Important<a class="headerlink" href="#why-important" title="Permanent link">&para;</a></h2>
+<p>Makes script self-initializing.</p>
+<p>No manual DB setup required.</p>
+<hr />
+<h2 id="side-effects_1">Side Effects<a class="headerlink" href="#side-effects_1" title="Permanent link">&para;</a></h2>
+<p>Creates DB if missing.</p>
+<hr />
+<h3 id="create_tables"><code>create_tables()</code><a class="headerlink" href="#create_tables" title="Permanent link">&para;</a></h3>
+<h2 id="purpose_4">Purpose<a class="headerlink" href="#purpose_4" title="Permanent link">&para;</a></h2>
+<p>Creates schema required for historical storage.</p>
+<hr />
+<h2 id="base-columns">Base Columns<a class="headerlink" href="#base-columns" title="Permanent link">&para;</a></h2>
+<p>Includes:</p>
+<ul>
+<li>OHLC fields</li>
+<li>volume</li>
+<li>open interest</li>
+<li>settlement prices</li>
+</ul>
+<hr />
+<h2 id="tables-created">Tables Created<a class="headerlink" href="#tables-created" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Data Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>futures_daily</td>
+<td>Futures</td>
+</tr>
+<tr>
+<td>options_daily</td>
+<td>Options</td>
+</tr>
+<tr>
+<td>equity_daily</td>
+<td>Equity + index</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="important-design-choice">Important Design Choice<a class="headerlink" href="#important-design-choice" title="Permanent link">&para;</a></h2>
+<p>Primary Key:</p>
+<div class="highlight"><pre><span></span><code>InstrumentName+Timestamp
+</code></pre></div>
+<p>This enables deterministic UPSERT.</p>
+<hr />
+<h3 id="detect_files"><code>detect_files()</code><a class="headerlink" href="#detect_files" title="Permanent link">&para;</a></h3>
+<h2 id="purpose_5">Purpose<a class="headerlink" href="#purpose_5" title="Permanent link">&para;</a></h2>
+<p>Auto-detects downloaded FO and CM files.</p>
+<hr />
+<h2 id="logic_1">Logic<a class="headerlink" href="#logic_1" title="Permanent link">&para;</a></h2>
+<p>Scans download directory:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="s2">&quot;BHAVCOPY_NSE_FO&quot;</span><span class="ow">in</span> <span class="n">filename</span>
+</code></pre></div>
+<hr />
+<h2 id="output_1">Output<a class="headerlink" href="#output_1" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="n">fo_file_path</span><span class="p">,</span> <span class="n">cm_file_path</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h2 id="why-needed_1">Why Needed<a class="headerlink" href="#why-needed_1" title="Permanent link">&para;</a></h2>
+<p>Filenames include dates; cannot hardcode.</p>
+<hr />
+<h3 id="process_filefp"><code>process_file(fp)</code><a class="headerlink" href="#process_filefp" title="Permanent link">&para;</a></h3>
+<h2 id="purpose_6">Purpose<a class="headerlink" href="#purpose_6" title="Permanent link">&para;</a></h2>
+<p>Entry point for CSV parsing.</p>
+<h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
+<p>1️⃣ Read CSV</p>
+<p>2️⃣ Handle malformed single-column files</p>
+<p>3️⃣ Pass DataFrame → normalization layer</p>
+<hr />
+<h2 id="error-strategy">Error Strategy<a class="headerlink" href="#error-strategy" title="Permanent link">&para;</a></h2>
+<p>On failure:</p>
+<div class="highlight"><pre><span></span><code>Returnempty DataFrame
+</code></pre></div>
+<p>(prevents crash)</p>
+<hr />
+<h3 id="normalize_dfdf"><code>normalize_df(df)</code><a class="headerlink" href="#normalize_dfdf" title="Permanent link">&para;</a></h3>
+<hr />
+<h2 id="most-important-function">⭐ MOST IMPORTANT FUNCTION<a class="headerlink" href="#most-important-function" title="Permanent link">&para;</a></h2>
+<p>This converts raw exchange data → internal standard.</p>
+<h2 id="step-1-column-renaming">Step 1 — Column Renaming<a class="headerlink" href="#step-1-column-renaming" title="Permanent link">&para;</a></h2>
+<p>Exchange columns:</p>
+<div class="highlight"><pre><span></span><code>OpnPric →OpenTtlTradgVol →Volume
+</code></pre></div>
+<hr />
+<h2 id="why">Why<a class="headerlink" href="#why" title="Permanent link">&para;</a></h2>
+<p>Exchange formats may change slightly across files.</p>
+<h2 id="step-2-column-filtering">Step 2 — Column Filtering<a class="headerlink" href="#step-2-column-filtering" title="Permanent link">&para;</a></h2>
+<p>Keeps only required internal fields.</p>
+<hr />
+<h2 id="step-3-type-conversion">Step 3 — Type Conversion<a class="headerlink" href="#step-3-type-conversion" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p>Ensures DB-safe data.</p>
+<hr />
+<h2 id="step-4-timestamp-conversion">Step 4 — Timestamp Conversion<a class="headerlink" href="#step-4-timestamp-conversion" title="Permanent link">&para;</a></h2>
+<p>Creates uniform datetime format.</p>
+<hr />
+<h2 id="step-5-instrument-name-reconstruction">Step 5 — Instrument Name Reconstruction<a class="headerlink" href="#step-5-instrument-name-reconstruction" title="Permanent link">&para;</a></h2>
+<p>Function:</p>
+<div class="highlight"><pre><span></span><code><span class="n">fix_name</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="logic_2">Logic<a class="headerlink" href="#logic_2" title="Permanent link">&para;</a></h3>
+<h3 id="options-sto">Options (STO)<a class="headerlink" href="#options-sto" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>SYMBOL + EXPIRY + STRIKE + CE/PE
+</code></pre></div>
+<h3 id="futures-stf">Futures (STF)<a class="headerlink" href="#futures-stf" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>SYMBOL + EXPIRY + FUT
+</code></pre></div>
+<h3 id="equity-stk">Equity (STK)<a class="headerlink" href="#equity-stk" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>SYMBOL
+</code></pre></div>
+<hr />
+<h3 id="why-critical_1">Why Critical<a class="headerlink" href="#why-critical_1" title="Permanent link">&para;</a></h3>
+<p>Different exchange naming rules become unified.</p>
+<p>Downstream systems depend on this exact format.</p>
+<hr />
+<h2 id="step-6-parallel-processing">Step 6 — Parallel Processing<a class="headerlink" href="#step-6-parallel-processing" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">ThreadPoolExecutor</span><span class="p">()</span>
+</code></pre></div>
+<p>Used for faster symbol transformation.</p>
+<hr />
+<h2 id="output_2">Output<a class="headerlink" href="#output_2" title="Permanent link">&para;</a></h2>
+<p>Clean standardized DataFrame.</p>
+<hr />
+<h3 id="get_table_nametp"><code>get_table_name(tp)</code><a class="headerlink" href="#get_table_nametp" title="Permanent link">&para;</a></h3>
+<hr />
+<h2 id="purpose_7">Purpose<a class="headerlink" href="#purpose_7" title="Permanent link">&para;</a></h2>
+<p>Routes instrument types to tables.</p>
+<hr />
+<h2 id="mapping">Mapping<a class="headerlink" href="#mapping" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STK</td>
+<td>Equity</td>
+</tr>
+<tr>
+<td>STO</td>
+<td>Options</td>
+</tr>
+<tr>
+<td>STF</td>
+<td>Futures</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="insert_df_by_typedf-engine"><code>insert_df_by_type(df, engine)</code><a class="headerlink" href="#insert_df_by_typedf-engine" title="Permanent link">&para;</a></h3>
+<hr />
+<h2 id="purpose_8">Purpose<a class="headerlink" href="#purpose_8" title="Permanent link">&para;</a></h2>
+<p>Row-level dynamic routing + UPSERT.</p>
+<hr />
+<h2 id="step-by-step">Step-by-step<a class="headerlink" href="#step-by-step" title="Permanent link">&para;</a></h2>
+<h3 id="1-iterate-rows">1️⃣ Iterate rows<a class="headerlink" href="#1-iterate-rows" title="Permanent link">&para;</a></h3>
+<p>Each row classified individually.</p>
+<hr />
+<h3 id="2-determine-table">2️⃣ Determine table<a class="headerlink" href="#2-determine-table" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">get_table_name</span><span class="p">(</span><span class="n">FinInstrmTp</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="3-load-metadata-dynamically">3️⃣ Load metadata dynamically<a class="headerlink" href="#3-load-metadata-dynamically" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">Table</span><span class="p">(</span><span class="o">...</span> <span class="n">autoload_with</span><span class="o">=</span><span class="n">engine</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="4-build-insert-statement">4️⃣ Build insert statement<a class="headerlink" href="#4-build-insert-statement" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">mysql_insert</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="5-upsert-logic">5️⃣ UPSERT Logic<a class="headerlink" href="#5-upsert-logic" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">on_duplicate_key_update</span><span class="p">()</span>
+</code></pre></div>
+<hr />
+<h2 id="why-this-matters">Why This Matters<a class="headerlink" href="#why-this-matters" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Safe re-runs</li>
+<li>Late corrections overwrite old data</li>
+<li>No duplicate records</li>
+</ul>
+<hr />
+<h3 id="fetch_and_store_index_ohlc"><code>fetch_and_store_index_ohlc()</code><a class="headerlink" href="#fetch_and_store_index_ohlc" title="Permanent link">&para;</a></h3>
+<hr />
+<h2 id="purpose_9">Purpose<a class="headerlink" href="#purpose_9" title="Permanent link">&para;</a></h2>
+<p>Fetches index OHLC not available in Bhavcopy.</p>
+<hr />
+<h2 id="steps_1">Steps<a class="headerlink" href="#steps_1" title="Permanent link">&para;</a></h2>
+<p>1️⃣ POST request to API</p>
+<p>2️⃣ Retry mechanism</p>
+<p>3️⃣ Parse JSON payload</p>
+<p>4️⃣ Insert into equity table</p>
+<hr />
+<h2 id="retry-strategy">Retry Strategy<a class="headerlink" href="#retry-strategy" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">Retry</span><span class="p">(</span><span class="n">total</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</code></pre></div>
+<p>Prevents failure due to temporary downtime.</p>
+<hr />
+<h2 id="output_3">Output<a class="headerlink" href="#output_3" title="Permanent link">&para;</a></h2>
+<p>Writes index OHLC rows into DB.</p>
+<hr />
+<h3 id="parse_args"><code>parse_args()</code><a class="headerlink" href="#parse_args" title="Permanent link">&para;</a></h3>
+<hr />
+<p>CLI parser.</p>
+<p>Allows overriding:</p>
+<ul>
+<li>download directory</li>
+<li>DB URL</li>
+<li>database name</li>
+</ul>
+<hr />
+<h3 id="main"><code>main()</code><a class="headerlink" href="#main" title="Permanent link">&para;</a></h3>
+<hr />
+<h2 id="master-orchestration-flow">Master Orchestration Flow<a class="headerlink" href="#master-orchestration-flow" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>Fetchindex data
+↓
+Download FO &amp; CM files
+↓Create DB +tables
+↓
+Detect files
+↓
+Normalize data
+↓Insertby instrumenttype
+↓Log final counts
+</code></pre></div>
+<hr />
+<h2 id="why-important_1">Why Important<a class="headerlink" href="#why-important_1" title="Permanent link">&para;</a></h2>
+<p>This function defines full ETL pipeline lifecycle.</p>
+<hr />
+<h2 id="download_and_process_bhavcopypy_1">— <code>download_and_process_bhavcopy.py</code><a class="headerlink" href="#download_and_process_bhavcopypy_1" title="Permanent link">&para;</a></h2>
+<hr />
+<h3 id="1-script-overview_1">1️⃣ Script Overview<a class="headerlink" href="#1-script-overview_1" title="Permanent link">&para;</a></h3>
+<p>This script is a <strong>market data ETL pipeline</strong>.</p>
+<p>Its responsibilities:</p>
+<div class="highlight"><pre><span></span><code>DOWNLOAD → EXTRACT →NORMALIZE → ROUTE → UPSERT → STORE
+</code></pre></div>
+<p>It processes:</p>
+<ul>
+<li>Cash Market (CM) Bhavcopy</li>
+<li>Futures &amp; Options (FO) Bhavcopy</li>
+<li>Index OHLC data</li>
+</ul>
+<p>and loads them into structured historical tables.</p>
+<hr />
+<h3 id="global-constants_1">GLOBAL CONSTANTS<a class="headerlink" href="#global-constants_1" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="process_path_1"><code>PROCESS_PATH</code><a class="headerlink" href="#process_path_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">PROCESS_PATH</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span><span class="s1">&#39;..&#39;</span><span class="p">))</span>
+</code></pre></div>
+<h3 id="purpose_10">Purpose<a class="headerlink" href="#purpose_10" title="Permanent link">&para;</a></h3>
+<p>Defines root project folder.</p>
+<h3 id="why-needed_2">Why needed<a class="headerlink" href="#why-needed_2" title="Permanent link">&para;</a></h3>
+<p>Allows relative imports and predictable paths.</p>
+<hr />
+<h3 id="download_folder_1"><code>DOWNLOAD_FOLDER</code><a class="headerlink" href="#download_folder_1" title="Permanent link">&para;</a></h3>
+<p>Defines where downloaded files are stored.</p>
+<h3 id="role_1">Role<a class="headerlink" href="#role_1" title="Permanent link">&para;</a></h3>
+<p>Acts as staging area before processing.</p>
+<hr />
+<h3 id="database-constants_1">Database Constants<a class="headerlink" href="#database-constants_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">DATABASE_NAME</span>
+<span class="n">DATABASE_URL</span>
+<span class="n">FULL_DB_URL</span>
+</code></pre></div>
+<h3 id="purpose_11">Purpose<a class="headerlink" href="#purpose_11" title="Permanent link">&para;</a></h3>
+<p>Centralizes DB connection configuration.</p>
+<hr />
+<h3 id="download_bhavcopy_file_1"><code>download_bhavcopy_file()</code><a class="headerlink" href="#download_bhavcopy_file_1" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="signature_1">Signature<a class="headerlink" href="#signature_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">download_bhavcopy_file</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">destination_folder</span><span class="o">=</span><span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="n">unzip_if_zip</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="purpose_12">Purpose<a class="headerlink" href="#purpose_12" title="Permanent link">&para;</a></h3>
+<p>Downloads Bhavcopy files from exchange servers.</p>
+<hr />
+<h3 id="step-by-step-internal-flow_1">Step-by-step Internal Flow<a class="headerlink" href="#step-by-step-internal-flow_1" title="Permanent link">&para;</a></h3>
+<h3 id="1-ensure-directory-exists_1">1️⃣ Ensure directory exists<a class="headerlink" href="#1-ensure-directory-exists_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">destination_folder</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre></div>
+<p>Prevents failure when download path missing.</p>
+<hr />
+<h3 id="2-extract-filename-from-url_1">2️⃣ Extract filename from URL<a class="headerlink" href="#2-extract-filename-from-url_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">file_name</span> <span class="o">=</span> <span class="n">url</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</code></pre></div>
+<p>Used for local storage.</p>
+<hr />
+<h3 id="3-create-http-session_1">3️⃣ Create HTTP session<a class="headerlink" href="#3-create-http-session_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">headers</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;User-Agent&quot;</span><span class="p">:</span><span class="s2">&quot;...&quot;</span><span class="p">,</span><span class="s2">&quot;Referer&quot;</span><span class="p">:</span><span class="s2">&quot;https://www.nseindia.com/&quot;</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="why-critical_2">Why critical<a class="headerlink" href="#why-critical_2" title="Permanent link">&para;</a></h3>
+<p>NSE blocks requests without browser-like headers.</p>
+<hr />
+<h3 id="4-stream-download_1">4️⃣ Stream download<a class="headerlink" href="#4-stream-download_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">r</span><span class="o">.</span><span class="n">iter_content</span><span class="p">(</span><span class="mi">8192</span><span class="p">)</span>
+</code></pre></div>
+<p>Benefits:</p>
+<ul>
+<li>Low memory usage</li>
+<li>Handles large files safely</li>
+</ul>
+<hr />
+<h3 id="5-zip-handling_1">5️⃣ ZIP handling<a class="headerlink" href="#5-zip-handling_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">zipfile</span><span class="o">.</span><span class="n">is_zipfile</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
+</code></pre></div>
+<p>If ZIP:</p>
+<div class="highlight"><pre><span></span><code>extract → remove archive
+</code></pre></div>
+<hr />
+<h3 id="output_4">Output<a class="headerlink" href="#output_4" title="Permanent link">&para;</a></h3>
+<p>Returns:</p>
+<div class="highlight"><pre><span></span><code>extractedfile path
+</code></pre></div>
+<p>or</p>
+<div class="highlight"><pre><span></span><code>None if failed
+</code></pre></div>
+<hr />
+<h3 id="side-effects_2">Side Effects<a class="headerlink" href="#side-effects_2" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Writes files to disk</li>
+<li>Deletes ZIP after extraction</li>
+</ul>
+<hr />
+<h3 id="failure-scenarios_1">Failure Scenarios<a class="headerlink" href="#failure-scenarios_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>HTTP 403 (anti-bot)</li>
+<li>network timeout</li>
+<li>corrupt zip</li>
+</ul>
+<hr />
+<h2 id="create_database_1"><code>create_database()</code><a class="headerlink" href="#create_database_1" title="Permanent link">&para;</a></h2>
+<hr />
+<h2 id="purpose_13">Purpose<a class="headerlink" href="#purpose_13" title="Permanent link">&para;</a></h2>
+<p>Guarantees target DB exists.</p>
+<hr />
+<h3 id="logic_3">Logic<a class="headerlink" href="#logic_3" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">CREATE</span> <span class="n">DATABASE</span> <span class="n">IF</span> <span class="n">NOT</span> <span class="n">EXISTS</span>
+</code></pre></div>
+<hr />
+<h3 id="why-important_2">Why Important<a class="headerlink" href="#why-important_2" title="Permanent link">&para;</a></h3>
+<p>Makes script self-initializing.</p>
+<p>No manual DB setup required.</p>
+<hr />
+<h3 id="side-effects_3">Side Effects<a class="headerlink" href="#side-effects_3" title="Permanent link">&para;</a></h3>
+<p>Creates DB if missing.</p>
+<hr />
+<h3 id="create_tables_1"><code>create_tables()</code><a class="headerlink" href="#create_tables_1" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="purpose_14">Purpose<a class="headerlink" href="#purpose_14" title="Permanent link">&para;</a></h3>
+<p>Creates schema required for historical storage.</p>
+<hr />
+<h3 id="base-columns_1">Base Columns<a class="headerlink" href="#base-columns_1" title="Permanent link">&para;</a></h3>
+<p>Includes:</p>
+<ul>
+<li>OHLC fields</li>
+<li>volume</li>
+<li>open interest</li>
+<li>settlement prices</li>
+</ul>
+<hr />
+<h3 id="tables-created_1">Tables Created<a class="headerlink" href="#tables-created_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Data Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>futures_daily</td>
+<td>Futures</td>
+</tr>
+<tr>
+<td>options_daily</td>
+<td>Options</td>
+</tr>
+<tr>
+<td>equity_daily</td>
+<td>Equity + index</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="important-design-choice_1">Important Design Choice<a class="headerlink" href="#important-design-choice_1" title="Permanent link">&para;</a></h3>
+<p>Primary Key:</p>
+<div class="highlight"><pre><span></span><code>InstrumentName+Timestamp
+</code></pre></div>
+<p>This enables deterministic UPSERT.</p>
+<hr />
+<h3 id="detect_files_1"><code>detect_files()</code><a class="headerlink" href="#detect_files_1" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="purpose_15">Purpose<a class="headerlink" href="#purpose_15" title="Permanent link">&para;</a></h3>
+<p>Auto-detects downloaded FO and CM files.</p>
+<hr />
+<h3 id="logic_4">Logic<a class="headerlink" href="#logic_4" title="Permanent link">&para;</a></h3>
+<p>Scans download directory:</p>
+<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="s2">&quot;BHAVCOPY_NSE_FO&quot;</span><span class="ow">in</span> <span class="n">filename</span>
+</code></pre></div>
+<hr />
+<h3 id="output_5">Output<a class="headerlink" href="#output_5" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="n">fo_file_path</span><span class="p">,</span> <span class="n">cm_file_path</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="why-needed_3">Why Needed<a class="headerlink" href="#why-needed_3" title="Permanent link">&para;</a></h3>
+<p>Filenames include dates; cannot hardcode.</p>
+<hr />
+<h3 id="process_filefp_1"><code>process_file(fp)</code><a class="headerlink" href="#process_filefp_1" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="purpose_16">Purpose<a class="headerlink" href="#purpose_16" title="Permanent link">&para;</a></h3>
+<p>Entry point for CSV parsing.</p>
+<hr />
+<h3 id="steps_2">Steps<a class="headerlink" href="#steps_2" title="Permanent link">&para;</a></h3>
+<p>1️⃣ Read CSV</p>
+<p>2️⃣ Handle malformed single-column files</p>
+<p>3️⃣ Pass DataFrame → normalization layer</p>
+<hr />
+<h3 id="error-strategy_1">Error Strategy<a class="headerlink" href="#error-strategy_1" title="Permanent link">&para;</a></h3>
+<p>On failure:</p>
+<div class="highlight"><pre><span></span><code>Returnempty DataFrame
+</code></pre></div>
+<p>(prevents crash)</p>
+<hr />
+<h3 id="function-6-normalize_dfdf">FUNCTION 6 — <code>normalize_df(df)</code><a class="headerlink" href="#function-6-normalize_dfdf" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="most-important-function_1">MOST IMPORTANT FUNCTION<a class="headerlink" href="#most-important-function_1" title="Permanent link">&para;</a></h3>
+<p>This converts raw exchange data → internal standard.</p>
+<hr />
+<h3 id="step-1-column-renaming_1">Step 1 — Column Renaming<a class="headerlink" href="#step-1-column-renaming_1" title="Permanent link">&para;</a></h3>
+<p>Exchange columns:</p>
+<div class="highlight"><pre><span></span><code>OpnPric →OpenTtlTradgVol →Volume
+</code></pre></div>
+<hr />
+<h3 id="why_1">Why<a class="headerlink" href="#why_1" title="Permanent link">&para;</a></h3>
+<p>Exchange formats may change slightly across files.</p>
+<hr />
+<h3 id="step-2-column-filtering_1">Step 2 — Column Filtering<a class="headerlink" href="#step-2-column-filtering_1" title="Permanent link">&para;</a></h3>
+<p>Keeps only required internal fields.</p>
+<hr />
+<h3 id="step-3-type-conversion_1">Step 3 — Type Conversion<a class="headerlink" href="#step-3-type-conversion_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">errors</span><span class="o">=</span><span class="s2">&quot;coerce&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p>Ensures DB-safe data.</p>
+<hr />
+<h3 id="step-4-timestamp-conversion_1">Step 4 — Timestamp Conversion<a class="headerlink" href="#step-4-timestamp-conversion_1" title="Permanent link">&para;</a></h3>
+<p>Creates uniform datetime format.</p>
+<hr />
+<h3 id="step-5-instrument-name-reconstruction_1">Step 5 — Instrument Name Reconstruction<a class="headerlink" href="#step-5-instrument-name-reconstruction_1" title="Permanent link">&para;</a></h3>
+<p>Function:</p>
+<div class="highlight"><pre><span></span><code><span class="n">fix_name</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="logic_5">Logic<a class="headerlink" href="#logic_5" title="Permanent link">&para;</a></h3>
+<h3 id="options-sto_1">Options (STO)<a class="headerlink" href="#options-sto_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>SYMBOL + EXPIRY + STRIKE + CE/PE
+</code></pre></div>
+<h3 id="futures-stf_1">Futures (STF)<a class="headerlink" href="#futures-stf_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>SYMBOL + EXPIRY + FUT
+</code></pre></div>
+<h3 id="equity-stk_1">Equity (STK)<a class="headerlink" href="#equity-stk_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>SYMBOL
+</code></pre></div>
+<hr />
+<h3 id="why-critical_3">Why Critical<a class="headerlink" href="#why-critical_3" title="Permanent link">&para;</a></h3>
+<p>Different exchange naming rules become unified.</p>
+<p>Downstream systems depend on this exact format.</p>
+<hr />
+<h3 id="step-6-parallel-processing_1">Step 6 — Parallel Processing<a class="headerlink" href="#step-6-parallel-processing_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ThreadPoolExecutor</span><span class="p">()</span>
+</code></pre></div>
+<p>Used for faster symbol transformation.</p>
+<hr />
+<h3 id="output_6">Output<a class="headerlink" href="#output_6" title="Permanent link">&para;</a></h3>
+<p>Clean standardized DataFrame.</p>
+<hr />
+<h3 id="get_table_nametp_1"><code>get_table_name(tp)</code><a class="headerlink" href="#get_table_nametp_1" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="purpose_17">Purpose<a class="headerlink" href="#purpose_17" title="Permanent link">&para;</a></h3>
+<p>Routes instrument types to tables.</p>
+<hr />
+<h3 id="mapping_1">Mapping<a class="headerlink" href="#mapping_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STK</td>
+<td>Equity</td>
+</tr>
+<tr>
+<td>STO</td>
+<td>Options</td>
+</tr>
+<tr>
+<td>STF</td>
+<td>Futures</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="insert_df_by_typedf-engine_1"><code>insert_df_by_type(df, engine)</code><a class="headerlink" href="#insert_df_by_typedf-engine_1" title="Permanent link">&para;</a></h3>
+<hr />
+<h3 id="purpose_18">Purpose<a class="headerlink" href="#purpose_18" title="Permanent link">&para;</a></h3>
+<p>Row-level dynamic routing + UPSERT.</p>
+<hr />
+<h3 id="step-by-step_1">Step-by-step<a class="headerlink" href="#step-by-step_1" title="Permanent link">&para;</a></h3>
+<h3 id="1-iterate-rows_1">1️⃣ Iterate rows<a class="headerlink" href="#1-iterate-rows_1" title="Permanent link">&para;</a></h3>
+<p>Each row classified individually.</p>
+<hr />
+<h3 id="2-determine-table_1">2️⃣ Determine table<a class="headerlink" href="#2-determine-table_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">get_table_name</span><span class="p">(</span><span class="n">FinInstrmTp</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="3-load-metadata-dynamically_1">3️⃣ Load metadata dynamically<a class="headerlink" href="#3-load-metadata-dynamically_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">Table</span><span class="p">(</span><span class="o">...</span> <span class="n">autoload_with</span><span class="o">=</span><span class="n">engine</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="4-build-insert-statement_1">4️⃣ Build insert statement<a class="headerlink" href="#4-build-insert-statement_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">mysql_insert</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="5-upsert-logic_1">5️⃣ UPSERT Logic<a class="headerlink" href="#5-upsert-logic_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">on_duplicate_key_update</span><span class="p">()</span>
+</code></pre></div>
+<hr />
+<h3 id="why-this-matters_1">Why This Matters<a class="headerlink" href="#why-this-matters_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Safe re-runs</li>
+<li>Late corrections overwrite old data</li>
+<li>No duplicate records</li>
+</ul>
+<hr />
+<h3 id="fetch_and_store_index_ohlc_1"><code>fetch_and_store_index_ohlc()</code><a class="headerlink" href="#fetch_and_store_index_ohlc_1" title="Permanent link">&para;</a></h3>
+<hr />
+<h2 id="purpose_19">Purpose<a class="headerlink" href="#purpose_19" title="Permanent link">&para;</a></h2>
+<p>Fetches index OHLC not available in Bhavcopy.</p>
+<hr />
+<h3 id="steps_3">Steps<a class="headerlink" href="#steps_3" title="Permanent link">&para;</a></h3>
+<p>1️⃣ POST request to API</p>
+<p>2️⃣ Retry mechanism</p>
+<p>3️⃣ Parse JSON payload</p>
+<p>4️⃣ Insert into equity table</p>
+<hr />
+<h3 id="retry-strategy_1">Retry Strategy<a class="headerlink" href="#retry-strategy_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">Retry</span><span class="p">(</span><span class="n">total</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</code></pre></div>
+<p>Prevents failure due to temporary downtime.</p>
+<hr />
+<h3 id="output_7">Output<a class="headerlink" href="#output_7" title="Permanent link">&para;</a></h3>
+<p>Writes index OHLC rows into DB.</p>
+<hr />
+<h3 id="parse_args_1"><code>parse_args()</code><a class="headerlink" href="#parse_args_1" title="Permanent link">&para;</a></h3>
+<hr />
+<p>CLI parser.</p>
+<p>Allows overriding:</p>
+<ul>
+<li>download directory</li>
+<li>DB URL</li>
+<li>database name</li>
+</ul>
+<hr />
+<h3 id="main_1"><code>main()</code><a class="headerlink" href="#main_1" title="Permanent link">&para;</a></h3>
+<hr />
+<h2 id="master-orchestration-flow_1">Master Orchestration Flow<a class="headerlink" href="#master-orchestration-flow_1" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>Fetchindex data
+↓
+Download FO &amp; CM files
+↓Create DB +tables
+↓
+Detect files
+↓
+Normalize data
+↓Insertby instrumenttype
+↓Log final counts
+</code></pre></div>
+<hr />
+<h2 id="why-important_3">Why Important<a class="headerlink" href="#why-important_3" title="Permanent link">&para;</a></h2>
+<p>This function defines full ETL pipeline lifecycle.</p>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

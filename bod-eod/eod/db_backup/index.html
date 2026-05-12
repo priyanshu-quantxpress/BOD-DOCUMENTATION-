@@ -1,0 +1,2644 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentation for BOD / EOD processes and scripts.">
+      
+      
+      
+      
+        <link rel="prev" href="../bhavcopy/">
+      
+      
+        <link rel="next" href="../redis_backup/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.2">
+    
+    
+      
+        <title>DB Backup - BOD / EOD Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#script-db_backuppy" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="BOD / EOD Documentation" class="md-header__button md-logo" aria-label="BOD / EOD Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            BOD / EOD Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DB Backup
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="BOD / EOD Documentation" class="md-nav__button md-logo" aria-label="BOD / EOD Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    BOD / EOD Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../project-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../process_master/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process Master
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../process_json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Process JSON
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../adding-new-file/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adding New File to BOD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BOD / EOD Scripts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BOD / EOD Scripts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_1" id="__nav_6_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BOD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BOD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/nse-most-active/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSE Most Active
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/download_banned_instruments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download Banned instruements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/download_contract_master/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download Contract Master
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/ftp_downloader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download FTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/nse_span_downloader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NSE Span Downloader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/store_updater_info.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Store Updater Info
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/upload_cash_margin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upload Cash Margin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/upload_Holding_positions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upload Holdings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bod/initialization.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Initialization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EOD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    EOD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bhavcopy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bhavcopy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DB Backup
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DB Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#script-db_backuppy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📄 Script: db_backup.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-intent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Design Intent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-script-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚙️ What This Script Does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-high-level-execution-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 2️⃣ High-Level Execution Flow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-core-function-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ Core Function Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3️⃣ Core Function Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#backup_mysql_database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 backup_mysql_database()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔹 backup_mysql_database()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 Code Signature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-internal-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 Step-by-Step Internal Behavior
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧠 Step-by-Step Internal Behavior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-validate-backup-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Validate Backup Directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-important" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why important
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-detect-operating-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Detect Operating System
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Note
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-build-mysqldump-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Build mysqldump Command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens here
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advantages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advantages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-database-selection-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Database Selection Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#all-databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All Databases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#single-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single Database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-timestamped-file-naming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Timestamped File Naming
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-important_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why important
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-compression-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6 — Compression Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generated-file-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generated File Format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-7-error-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7 — Error Handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-8-return-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8 — Return Value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-backup-is-stored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📦 Where Backup Is Stored
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#backup-format-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💾 Backup Format Details
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="💾 Backup Format Details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sql-dump-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL Dump Contents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compression-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compression Format
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cli-interface-entry-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ CLI Interface (Entry Point)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4️⃣ CLI Interface (Entry Point)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-execution-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 Main Execution Block
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📌 Main Execution Block">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#argument-parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 Argument Parser
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔹 Argument Parser">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#required-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Arguments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional Arguments
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Security Warning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-runtime-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣ Runtime Dependencies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5️⃣ Runtime Dependencies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#system-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        System Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-failure-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6️⃣ Failure Scenarios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6️⃣ Failure Scenarios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#container-not-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ Container Not Running
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invalid-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ Invalid Credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gzip-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ gzip Missing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disk-full" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ Disk Full
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ Network Issues
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-operational-role-in-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7️⃣ Operational Role in Workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architectural-importance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐ Architectural Importance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#senior-level-insight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 Senior-Level Insight
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../redis_backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Redis Backup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#script-db_backuppy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📄 Script: db_backup.py
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design-intent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Design Intent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-script-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚙️ What This Script Does
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-high-level-execution-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 2️⃣ High-Level Execution Flow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-core-function-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3️⃣ Core Function Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3️⃣ Core Function Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#backup_mysql_database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 backup_mysql_database()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔹 backup_mysql_database()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-signature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 Code Signature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-by-step-internal-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 Step-by-Step Internal Behavior
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧠 Step-by-Step Internal Behavior">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-validate-backup-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1 — Validate Backup Directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-important" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why important
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-detect-operating-system" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2 — Detect Operating System
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#purpose_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Purpose
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Note
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-build-mysqldump-command" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3 — Build mysqldump Command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens here
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advantages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advantages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-4-database-selection-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4 — Database Selection Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#all-databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        All Databases
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#single-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single Database
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-5-timestamped-file-naming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5 — Timestamped File Naming
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Output
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-important_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why important
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-6-compression-logic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6 — Compression Logic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pipeline-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pipeline Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generated-file-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generated File Format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-7-error-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7 — Error Handling
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-8-return-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8 — Return Value
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-backup-is-stored" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📦 Where Backup Is Stored
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#backup-format-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💾 Backup Format Details
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="💾 Backup Format Details">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sql-dump-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SQL Dump Contents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compression-format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compression Format
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cli-interface-entry-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4️⃣ CLI Interface (Entry Point)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4️⃣ CLI Interface (Entry Point)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-execution-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 Main Execution Block
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📌 Main Execution Block">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#responsibilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Responsibilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#argument-parser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 Argument Parser
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔹 Argument Parser">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#required-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Required Arguments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optional-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional Arguments
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-warning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ Security Warning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-runtime-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5️⃣ Runtime Dependencies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5️⃣ Runtime Dependencies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#system-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        System Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#python-dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-failure-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6️⃣ Failure Scenarios
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6️⃣ Failure Scenarios">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#container-not-running" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ Container Not Running
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invalid-credentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ Invalid Credentials
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gzip-missing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ gzip Missing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#disk-full" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ Disk Full
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❌ Network Issues
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-operational-role-in-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7️⃣ Operational Role in Workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architectural-importance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⭐ Architectural Importance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#senior-level-insight" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 Senior-Level Insight
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h2 id="script-db_backuppy">📄 Script: db_backup.py<a class="headerlink" href="#script-db_backuppy" title="Permanent link">&para;</a></h2>
+<p><code>db_backup.py</code> is a <strong>critical data-protection utility</strong> in the BOD/EOD ecosystem.</p>
+<p>Its primary responsibility is to create a <strong>reliable, recoverable backup of MySQL data</strong> before any destructive or state-changing operations occur.</p>
+<p>In production environments, database backups are the <strong>last line of defense</strong> against:</p>
+<ul>
+<li>Script failures</li>
+<li>Data corruption</li>
+<li>Incorrect uploads</li>
+<li>Operational mistakes</li>
+<li>Infrastructure crashes</li>
+</ul>
+<p>This script ensures a <strong>known-good recovery point</strong> exists before further workflows continue.</p>
+<hr />
+<h2 id="design-intent">🎯 Design Intent<a class="headerlink" href="#design-intent" title="Permanent link">&para;</a></h2>
+<p>The script is designed to be:</p>
+<ul>
+<li>✅ Standalone CLI utility</li>
+<li>✅ Safe for automated execution via Process Master</li>
+<li>✅ Usable manually by operators</li>
+<li>✅ Docker-aware (runs mysqldump inside container)</li>
+<li>✅ Cross-platform (Windows + Linux support)</li>
+</ul>
+<hr />
+<h2 id="what-this-script-does">⚙️ What This Script Does<a class="headerlink" href="#what-this-script-does" title="Permanent link">&para;</a></h2>
+<p>At a high level:</p>
+<div class="highlight"><pre><span></span><code>Validateoutputdirectory
+↓Buildmysqldumpcommand
+↓RunmysqldumpinsideDockercontainer
+↓(Optional)Compressbackupwithgzip
+↓Savetimestampedbackupfile
+↓Reportsuccessorfailure
+</code></pre></div>
+<hr />
+<h1 id="2-high-level-execution-flow">🧱 2️⃣ High-Level Execution Flow<a class="headerlink" href="#2-high-level-execution-flow" title="Permanent link">&para;</a></h1>
+<div class="highlight"><pre><span></span><code>CLIArguments
+     ↓ArgumentValidation
+     ↓backup_mysql_database()
+     ↓CreateBackupDirectory
+     ↓Buildmysqldumpcommand
+     ↓Runmysqldump
+     ↓Compress(optional)
+     ↓Writebackupfile
+</code></pre></div>
+<hr />
+<h1 id="3-core-function-documentation">3️⃣ Core Function Documentation<a class="headerlink" href="#3-core-function-documentation" title="Permanent link">&para;</a></h1>
+<hr />
+<h2 id="backup_mysql_database">🔹 <code>backup_mysql_database()</code><a class="headerlink" href="#backup_mysql_database" title="Permanent link">&para;</a></h2>
+<h3 id="code-signature">📌 Code Signature<a class="headerlink" href="#code-signature" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">defbackup_mysql_database</span><span class="p">(</span>
+    <span class="n">host</span><span class="p">,</span>
+    <span class="n">port</span><span class="p">,</span>
+    <span class="n">mysqlbin_path</span><span class="p">,</span>
+    <span class="n">db_user</span><span class="p">,</span>
+    <span class="n">db_password</span><span class="p">,</span>
+    <span class="n">db_name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">backup_dir</span><span class="o">=</span><span class="s2">&quot;.&quot;</span><span class="p">,</span>
+    <span class="n">all_databases</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">compress</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">mysql_container_name</span><span class="o">=</span><span class="s2">&quot;blitz_mysql&quot;</span>
+<span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="purpose">🎯 Purpose<a class="headerlink" href="#purpose" title="Permanent link">&para;</a></h3>
+<p>This is the <strong>main backup engine</strong> responsible for:</p>
+<ul>
+<li>Executing mysqldump</li>
+<li>Handling file naming</li>
+<li>Compression logic</li>
+<li>Error handling</li>
+<li>Backup creation</li>
+</ul>
+<hr />
+<h2 id="step-by-step-internal-behavior">🧠 Step-by-Step Internal Behavior<a class="headerlink" href="#step-by-step-internal-behavior" title="Permanent link">&para;</a></h2>
+<hr />
+<h3 id="step-1-validate-backup-directory">Step 1 — Validate Backup Directory<a class="headerlink" href="#step-1-validate-backup-directory" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">ifnot</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">backup_dir</span><span class="p">):</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">backup_dir</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="what-it-does">What it does<a class="headerlink" href="#what-it-does" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Ensures backup destination exists.</li>
+<li>Creates directory automatically if missing.</li>
+</ul>
+<h3 id="why-important">Why important<a class="headerlink" href="#why-important" title="Permanent link">&para;</a></h3>
+<p>Prevents backup failure due to missing folders.</p>
+<hr />
+<h3 id="step-2-detect-operating-system">Step 2 — Detect Operating System<a class="headerlink" href="#step-2-detect-operating-system" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;win&#39;</span><span class="p">):</span>
+    <span class="n">MYSQLDUMP_FULL_PATH</span> <span class="o">=</span><span class="s2">&quot;...mysqldump.exe&quot;</span><span class="k">elif</span> <span class="n">sys</span><span class="o">.</span><span class="n">platform</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;linux&#39;</span><span class="p">):</span>
+    <span class="n">MYSQLDUMP_FULL_PATH</span> <span class="o">=</span><span class="s2">&quot;mysqldump&quot;</span>
+</code></pre></div>
+<h3 id="purpose_1">Purpose<a class="headerlink" href="#purpose_1" title="Permanent link">&para;</a></h3>
+<p>Supports both:</p>
+<ul>
+<li>Windows</li>
+<li>Linux</li>
+</ul>
+<h3 id="note">Note<a class="headerlink" href="#note" title="Permanent link">&para;</a></h3>
+<p>Although path is detected, actual execution uses Docker mysqldump.</p>
+<hr />
+<h3 id="step-3-build-mysqldump-command">Step 3 — Build mysqldump Command<a class="headerlink" href="#step-3-build-mysqldump-command" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">mysqldump_cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;docker&quot;</span><span class="p">,</span><span class="s2">&quot;exec&quot;</span><span class="p">,</span><span class="s2">&quot;-i&quot;</span><span class="p">,</span> <span class="n">mysql_container_name</span><span class="p">,</span><span class="s2">&quot;mysqldump&quot;</span><span class="p">,</span><span class="sa">f</span><span class="s2">&quot;-u</span><span class="si">{</span><span class="n">db_user</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="sa">f</span><span class="s2">&quot;-p</span><span class="si">{</span><span class="n">db_password</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="sa">f</span><span class="s2">&quot;--host=</span><span class="si">{</span><span class="n">host</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span><span class="sa">f</span><span class="s2">&quot;--port=</span><span class="si">{</span><span class="n">port</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="p">]</span>
+</code></pre></div>
+<h3 id="what-happens-here">What happens here<a class="headerlink" href="#what-happens-here" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Executes mysqldump <strong>inside MySQL container</strong>.</li>
+<li>Avoids local client dependency.</li>
+</ul>
+<h3 id="advantages">Advantages<a class="headerlink" href="#advantages" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Environment consistency</li>
+<li>No host installation required</li>
+</ul>
+<hr />
+<h3 id="step-4-database-selection-logic">Step 4 — Database Selection Logic<a class="headerlink" href="#step-4-database-selection-logic" title="Permanent link">&para;</a></h3>
+<h3 id="all-databases">All Databases<a class="headerlink" href="#all-databases" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="n">all_databases</span><span class="p">:</span>
+    <span class="n">mysqldump_cmd</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">&quot;--all-databases&quot;</span><span class="p">)</span>
+</code></pre></div>
+<p>Produces:</p>
+<div class="highlight"><pre><span></span><code>fullserver backup
+</code></pre></div>
+<hr />
+<h3 id="single-database">Single Database<a class="headerlink" href="#single-database" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">mysqldump_cmd</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">db_name</span><span class="p">)</span>
+</code></pre></div>
+<p>Creates backup for specified database only.</p>
+<hr />
+<h3 id="step-5-timestamped-file-naming">Step 5 — Timestamped File Naming<a class="headerlink" href="#step-5-timestamped-file-naming" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">timestamp</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">&quot;%Y%m</span><span class="si">%d</span><span class="s2">_%H%M%S&quot;</span><span class="p">)</span>
+<span class="n">backup_filename</span> <span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">db_name</span><span class="si">}</span><span class="s2">_backup_</span><span class="si">{</span><span class="n">timestamp</span><span class="si">}</span><span class="s2">.sql&quot;</span>
+</code></pre></div>
+<h3 id="example-output">Example Output<a class="headerlink" href="#example-output" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>database_backup_20260216_083000.sql
+</code></pre></div>
+<h3 id="why-important_1">Why important<a class="headerlink" href="#why-important_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li>No overwrite risk</li>
+<li>Historical recovery points</li>
+</ul>
+<hr />
+<h3 id="step-6-compression-logic">Step 6 — Compression Logic<a class="headerlink" href="#step-6-compression-logic" title="Permanent link">&para;</a></h3>
+<p>If compression is enabled:</p>
+<div class="highlight"><pre><span></span><code><span class="n">gzip_process</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">Popen</span><span class="p">([</span><span class="s2">&quot;gzip&quot;</span><span class="p">],</span> <span class="o">...</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="pipeline-flow">Pipeline Flow<a class="headerlink" href="#pipeline-flow" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>mysqldump output
+        ↓
+gzip compression
+        ↓
+.sql.gzfile
+</code></pre></div>
+<hr />
+<h3 id="generated-file-format">Generated File Format<a class="headerlink" href="#generated-file-format" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>File Extension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compressed</td>
+<td><code>.sql.gz</code></td>
+</tr>
+<tr>
+<td>Uncompressed</td>
+<td><code>.sql</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="step-7-error-handling">Step 7 — Error Handling<a class="headerlink" href="#step-7-error-handling" title="Permanent link">&para;</a></h3>
+<p>The function checks:</p>
+<ul>
+<li>mysqldump return code</li>
+<li>gzip return code</li>
+<li>missing executables</li>
+<li>partial files</li>
+</ul>
+<p>If failure occurs:</p>
+<div class="highlight"><pre><span></span><code>Partial backupis deleted
+</code></pre></div>
+<hr />
+<h3 id="step-8-return-value">Step 8 — Return Value<a class="headerlink" href="#step-8-return-value" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kc">True</span>  <span class="err">→</span> <span class="n">successFalse</span> <span class="err">→</span> <span class="n">failure</span>
+</code></pre></div>
+<hr />
+<h2 id="where-backup-is-stored">📦 Where Backup Is Stored<a class="headerlink" href="#where-backup-is-stored" title="Permanent link">&para;</a></h2>
+<p>Backups are stored in:</p>
+<div class="highlight"><pre><span></span><code>output_dir
+</code></pre></div>
+<p>provided via CLI argument.</p>
+<p>Structure:</p>
+<div class="highlight"><pre><span></span><code>output_dir/
+    db_backup_YYYYMMDD_HHMMSS.sql.gz
+</code></pre></div>
+<hr />
+<h2 id="backup-format-details">💾 Backup Format Details<a class="headerlink" href="#backup-format-details" title="Permanent link">&para;</a></h2>
+<hr />
+<h3 id="sql-dump-contents">SQL Dump Contents<a class="headerlink" href="#sql-dump-contents" title="Permanent link">&para;</a></h3>
+<p>Generated by mysqldump:</p>
+<ul>
+<li>CREATE TABLE statements</li>
+<li>INSERT statements</li>
+<li>Schema definitions</li>
+<li>Indexes</li>
+<li>Constraints</li>
+</ul>
+<hr />
+<h3 id="compression-format">Compression Format<a class="headerlink" href="#compression-format" title="Permanent link">&para;</a></h3>
+<p>If enabled:</p>
+<div class="highlight"><pre><span></span><code>gzip (.gz)
+</code></pre></div>
+<p>Benefits:</p>
+<ul>
+<li>Smaller storage</li>
+<li>Faster archival transfer</li>
+</ul>
+<hr />
+<h1 id="4-cli-interface-entry-point">4️⃣ CLI Interface (Entry Point)<a class="headerlink" href="#4-cli-interface-entry-point" title="Permanent link">&para;</a></h1>
+<hr />
+<h2 id="main-execution-block">📌 Main Execution Block<a class="headerlink" href="#main-execution-block" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span><span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+</code></pre></div>
+<h3 id="responsibilities">Responsibilities<a class="headerlink" href="#responsibilities" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Parse CLI arguments</li>
+<li>Validate inputs</li>
+<li>Call backup function</li>
+<li>Print status</li>
+</ul>
+<hr />
+<h2 id="argument-parser">🔹 Argument Parser<a class="headerlink" href="#argument-parser" title="Permanent link">&para;</a></h2>
+<h3 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--host&quot;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">&quot;localhost&quot;</span><span class="p">)</span>
+<span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;--port&quot;</span><span class="p">,</span><span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">3306</span><span class="p">)</span>
+</code></pre></div>
+<hr />
+<h3 id="required-arguments">Required Arguments<a class="headerlink" href="#required-arguments" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--user</td>
+<td>DB username</td>
+</tr>
+<tr>
+<td>--password</td>
+<td>DB password</td>
+</tr>
+<tr>
+<td>--database</td>
+<td>Database name</td>
+</tr>
+<tr>
+<td>--output_dir</td>
+<td>Backup destination</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="optional-arguments">Optional Arguments<a class="headerlink" href="#optional-arguments" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>--all_databases</td>
+<td>Backup entire server</td>
+</tr>
+<tr>
+<td>--no_compress</td>
+<td>Disable gzip</td>
+</tr>
+<tr>
+<td>--mysql_container_name</td>
+<td>Docker container</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="security-warning">⚠️ Security Warning<a class="headerlink" href="#security-warning" title="Permanent link">&para;</a></h2>
+<p>Passwords passed via CLI can appear in:</p>
+<ul>
+<li>Process lists</li>
+<li>Shell history</li>
+</ul>
+<p>Recommended improvement:</p>
+<div class="highlight"><pre><span></span><code>Environmentvariables
+</code></pre></div>
+<hr />
+<h1 id="5-runtime-dependencies">5️⃣ Runtime Dependencies<a class="headerlink" href="#5-runtime-dependencies" title="Permanent link">&para;</a></h1>
+<hr />
+<h2 id="system-dependencies">System Dependencies<a class="headerlink" href="#system-dependencies" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Docker running</li>
+<li>MySQL container active</li>
+<li>mysqldump inside container</li>
+<li>gzip available</li>
+</ul>
+<hr />
+<h2 id="python-dependencies">Python Dependencies<a class="headerlink" href="#python-dependencies" title="Permanent link">&para;</a></h2>
+<ul>
+<li>argparse</li>
+<li>os</li>
+<li>subprocess</li>
+<li>datetime</li>
+</ul>
+<p>No external Python packages required.</p>
+<hr />
+<h1 id="6-failure-scenarios">6️⃣ Failure Scenarios<a class="headerlink" href="#6-failure-scenarios" title="Permanent link">&para;</a></h1>
+<hr />
+<h2 id="container-not-running">❌ Container Not Running<a class="headerlink" href="#container-not-running" title="Permanent link">&para;</a></h2>
+<p>mysqldump fails immediately.</p>
+<hr />
+<h2 id="invalid-credentials">❌ Invalid Credentials<a class="headerlink" href="#invalid-credentials" title="Permanent link">&para;</a></h2>
+<p>MySQL authentication error.</p>
+<hr />
+<h2 id="gzip-missing">❌ gzip Missing<a class="headerlink" href="#gzip-missing" title="Permanent link">&para;</a></h2>
+<p>Compression step fails.</p>
+<hr />
+<h2 id="disk-full">❌ Disk Full<a class="headerlink" href="#disk-full" title="Permanent link">&para;</a></h2>
+<p>Partial file removed.</p>
+<hr />
+<h2 id="network-issues">❌ Network Issues<a class="headerlink" href="#network-issues" title="Permanent link">&para;</a></h2>
+<p>Database connection fails.</p>
+<hr />
+<h1 id="7-operational-role-in-workflow">7️⃣ Operational Role in Workflow<a class="headerlink" href="#7-operational-role-in-workflow" title="Permanent link">&para;</a></h1>
+<p>This script should execute:</p>
+<div class="highlight"><pre><span></span><code>BEFORE
+</code></pre></div>
+<ul>
+<li>database cleaning</li>
+<li>ingestion scripts</li>
+<li>schema changes</li>
+</ul>
+<p>Because it provides rollback safety.</p>
+<hr />
+<h1 id="architectural-importance">⭐ Architectural Importance<a class="headerlink" href="#architectural-importance" title="Permanent link">&para;</a></h1>
+<p><code>db_backup.py</code> is:</p>
+<ul>
+<li>Safety-critical</li>
+<li>High-impact</li>
+<li>Non-destructive (read-only)</li>
+</ul>
+<p>It ensures:</p>
+<div class="highlight"><pre><span></span><code>RecoveryPoint Objective (RPO)exists
+</code></pre></div>
+<p>before risky operations.</p>
+<hr />
+<h1 id="senior-level-insight">🧠 Senior-Level Insight<a class="headerlink" href="#senior-level-insight" title="Permanent link">&para;</a></h1>
+<p>This script follows enterprise backup principles:</p>
+<p>✔ Timestamped immutable backups</p>
+<p>✔ Fail-safe cleanup</p>
+<p>✔ Compression pipeline</p>
+<p>✔ Containerized execution</p>
+<p>✔ Explicit CLI contract</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": [], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
